@@ -18,14 +18,14 @@ greenhouses:
   errors:
     move: "Déplacez-vous d'abord vers une serre qui vous appartient."
     no-rank: "<red>Vous n'avez pas le rang requis pour faire cela.</red>"
-    notyours: "Ce n'est pas votre serre !"
-    not-inside: "<red>Vous n'êtes pas à l'intérieur d'une serre !</red>"
+    notyours: "Ce n'est pas ton serre !"
+    not-inside: "<red>Tu n'es pas à l'intérieur d'une serre !</red>"
     tooexpensive: "Vous n'avez pas les moyens [price]" 
     alreadyexists: "La serre existe déjà !"
     norecipe: "Impossible de créer une serre !"
     
   event:
-   broke: "Vous avez cassé cette serre ! Retour du biome en [biome] !"
+   broke: "Tu as cassé cette serre ! Retour du biome en [biome] !"
    entering: "Entrée dans la serre [biome]<white></white>"
    leaving: "Sortie de la serre [biome]<white></white>"
    
@@ -43,7 +43,7 @@ greenhouses:
     user:
       description: "Ouvre l'interface de sélection des serres"
       remove:
-        description: "Supprime la serre dans laquelle vous vous trouvez si vous en êtes le propriétaire"        
+        description: "Supprime la serre dans laquelle vous tu te trouves si vous en êtes le propriétaire"        
       make:
         description: "Tenter de créer une serre"
         parameters: "<recette>"
@@ -51,15 +51,15 @@ greenhouses:
           already: "<red>Il y a déjà une serre ici !</red>"
           FAIL_BAD_ROOF_BLOCKS: "<red>Le toit contient des blocs non autorisés !</red>"
           FAIL_BAD_WALL_BLOCKS: "<red>Le mur contient des blocs non autorisés !</red>"
-          FAIL_BELOW: "<red>Vous devez être à l'intérieur de la serre pour essayer de la créer</red>"
+          FAIL_BELOW: "<red>Tu dois être à l'intérieur de la serre pour essayer de la créer</red>"
           FAIL_BLOCKS_ABOVE: "<red>Il ne peut y avoir aucun bloc au-dessus de la serre ! Des blocs de verre rouge devraient indiquer les blocs problématiques.</red>"
           FAIL_HOLE_IN_ROOF: |
             <red>Il y a un trou dans le toit ou il n'est pas plat !</red>
             <red>Des blocs de verre rouge devraient indiquer le problème.</red>
-            <red>Assurez-vous d'être à l'intérieur de votre serre pour la créer.</red>
+            <red>Assurez-vous d'être à l'intérieur de ton serre pour la créer.</red>
           FAIL_HOLE_IN_WALL: "<red>Il y a un trou dans le mur !</red>"
           FAIL_NO_ROOF: "<red>Il semble ne pas y avoir de toit ! Assurez-vous d'être à l'intérieur de la serre pour la créer.</red>"
-          FAIL_TOO_MANY_DOORS: "<red>Vous ne pouvez pas avoir plus de 4 portes dans la serre !</red>"
+          FAIL_TOO_MANY_DOORS: "<red>Tu ne peux pas avoir plus de 4 portes dans la serre !</red>"
           FAIL_TOO_MANY_HOPPERS: "<red>Un seul entonnoir est autorisé dans les murs ou le toit.</red>"
           FAIL_UNEVEN_WALLS: "<red>Les murs sont inégaux. Des blocs de verre rouge devraient indiquer les blocs problématiques.</red>"
           FAIL_INSUFFICIENT_ICE: "<red>Glace insuffisante pour réaliser cette recette</red>"
@@ -71,7 +71,7 @@ greenhouses:
           FAIL_NO_RECIPE_FOUND: "<red>Aucune recette correspondante à cette serre n'a été trouvée</red>"
           FAIL_INSUFFICIENT_BLOCKS: "<red>Plus de blocs sont requis pour réaliser cette recette !</red>"
           FAIL_OVERLAPPING: "<red>Désolé, les serres ne peuvent pas partager de murs.</red>"
-        success: "<dark_green>Vous avez créé avec succès une serre de biome [biome] ! Le biome se synchronisera lors de votre prochaine téléportation ou connexion.</dark_green>"
+        success: "<dark_green>Tu as créé avec succès une serre de biome [biome] ! Le biome se synchronisera lors de ton prochaine téléportation ou connexion.</dark_green>"
         missing-blocks: "<red>Manquant : [material] x [number]</red>"
         unknown-recipe: "<red>Recette inconnue</red>"
         try-these: "<red>Essayez l'une de celles-ci :</red>"
@@ -122,7 +122,7 @@ greenhouses:
         confirm: "<red>Supprimer la serre [id] appartenant à [owner] à [xyz]? Cela ne peut pas être annulé.</red>"
         success: "<green>Serre [id] supprimée.</green>"
       tp:
-        description: "Vous téléporte vers une serre"
+        description: "Te téléporte vers une serre"
         parameters: "<id>"
         success: "<green>Téléporté vers la serre [id]</green>"
       verify:
@@ -136,7 +136,7 @@ greenhouses:
         success: "<green>Rechargé. [number] serres actives.</green>"
         unloaded: "<red>[number] enregistrement(s) n'ont pas pu être chargés - utilisez la commande list pour les voir.</red>"
       build:
-        description: "Construit une serre de test pour une recette, autour de vous ou au centre du plancher donné"
+        description: "Construis une serre de test pour une recette, autour de vous ou au centre du plancher donné"
         parameters: "<recipe> [<x> <y> <z>] [<width>x<depth>x<height>] [keep|clear]"
         bad-coordinates: "<red>Les coordonnées doivent avoir x, y et z, en tant que nombres ou ~ (par exemple ~ ~ ~ ou ~ ~-1 ~5).</red>"
         bad-argument: "<red>[description] n'est pas une taille (par exemple 9x9 ou 9x9x5) ou un mode (keep ou clear).</red>"
@@ -163,7 +163,7 @@ greenhouses:
       unloaded: "<red>[number] n'ont pas pu être chargées</red>"
     build:
       name: "<green>Construire une serre de test</green>"
-      description: "<gray>Construit une serre fonctionnelle pour une recette où vous vous tenez, avec sa porte du côté que vous regardez</gray>"
+      description: "<gray>Construis une serre fonctionnelle pour une recette où vous vous tenez, avec sa porte du côté que vous regardez</gray>"
       pick-title: "<dark_green>Quelle recette construire?</dark_green>"
       key: "<gray>Clé: <white>[key]</white></gray>"
       default-size: "<gray>Taille par défaut: <white>[size]</white></gray>"
@@ -239,7 +239,7 @@ greenhouses:
       biome: "<gray>Biome: <white>[biome]</white></gray>"
       priority: "<gray>Priorité: <white>[number]</white></gray>"
       used: "<gray>Utilisée par <white>[number]</white> serre(s)</gray>"
-      unsaved: "<gold>Vous avez des modifications non enregistrées</gold>"
+      unsaved: "<gold>Tu as des modifications non enregistrées</gold>"
       click-edit: "<yellow>Cliquez pour modifier</yellow>"
       back: "<white>Retour</white>"
       new:
@@ -334,7 +334,7 @@ greenhouses:
       cancel: "Annuler"
       switch:
         title: "Modifications non enregistrées"
-        body: "Vous avez des modifications non enregistrées à [name]. Les annuler pour modifier cette recette?"
+        body: "Tu as des modifications non enregistrées à [name]. Les annuler pour modifier cette recette?"
         discard: "<red>Les annuler</red>"
         keep: "Retour à [name]"
       discard:
@@ -399,7 +399,7 @@ greenhouses:
 help:
    help: "aide"
    make: "tente de créer une serre"
-   remove: "supprime la serre où vous vous trouvez si vous en êtes le propriétaire"
+   remove: "supprime la serre où vous tu te trouves si vous en êtes le propriétaire"
    info: "comment fabriquer une serre"
    list: "liste les recettes de serres"
    recipe: "explique comment créer un biome de serre spécifique"
@@ -412,20 +412,20 @@ list:
 error:
    greenhouseProtected: "Serre protégée"
    move: "Déplacez-vous d'abord vers une serre qui vous appartient."
-   notowner: "Vous devez être le propriétaire de cette serre pour faire cela."
+   notowner: "Tu dois être le propriétaire de cette serre pour faire cela."
    removing: "Suppression de la serre !"
-   notyours: "Ce n'est pas votre serre !"
-   notinside: "Vous n'êtes pas dans une serre !"
+   notyours: "Ce n'est pas ton serre !"
+   notinside: "Tu n'es pas dans une serre !"
    tooexpensive: "Vous n'avez pas les moyens [price]" 
    alreadyexists: "La serre existe déjà !"
    norecipe: "Impossible de créer une serre !"
    
 messages:
-   enter: "Vous êtes entré dans la serre [biome] de [owner] !"
-   leave: "Vous avez quitté la serre de [owner]."
-   youarein: "Vous êtes dans la serre [biome] de [owner] !"
+   enter: "Tu es entré dans la serre [biome] de [owner] !"
+   leave: "Tu as quitté la serre de [owner]."
+   youarein: "Tu es dans la serre [biome] de [owner] !"
    removed: "Cette serre n'existe plus..."
-   removedmessage: "Votre serre [biome] n'existe plus !"
+   removedmessage: "Ton serre [biome] n'existe plus !"
    ecolost: "Une serre à [location] a perdu son écosystème et a été supprimée."
 
 info:
@@ -439,14 +439,16 @@ info:
      <yellow>serre pour la créer avec succès.</yellow>
    info: "[Infos Serre]"
    none: "aucun"
-   nomore: "<dark_red>Vous ne pouvez plus construire de serres !</dark_red>"
-   onemore: "<gold>Vous pouvez construire une serre supplémentaire.</gold>"
-   youcanbuild: "<green>Vous pouvez construire jusqu'à [number] serres de plus !</green>"
-   unlimited: "<green>Vous pouvez construire un nombre illimité de serres !</green>"
+   nomore: "<dark_red>Tu ne peux plus construire de serres !</dark_red>"
+   onemore: "<gold>Tu peux construire une serre supplémentaire.</gold>"
+   youcanbuild: "<green>Tu peux construire jusqu'à [number] serres de plus !</green>"
+   unlimited: "<green>Tu peux construire un nombre illimité de serres !</green>"
    welcome: "<aqua>Bienvenue ! Cliquez ici pour les instructions</aqua>"
 
 recipe:
+   blockscolor: '<white></white>'
    hint: "Utilisez /greenhouse list pour voir la liste des numéros de recettes !"
+   title: "[[biome] recette]"
    wrongnumber: "Le numéro de recette doit être compris entre 1 et [size]"
    nowater: "Eau non autorisée."
    noice: "Glace non autorisée."
@@ -459,7 +461,7 @@ recipe:
    missing: "La serre est manquante"
 
 event:
-   broke: "Vous avez cassé cette serre ! Retour du biome en [biome] !"
+   broke: "Tu as cassé cette serre ! Retour du biome en [biome] !"
    fix: "Réparez la serre puis recréez-la."
    cannotplace: "Les blocs ne peuvent pas être placés au-dessus d'une serre !"
    pistonerror: "Les pistons ne peuvent pas pousser de blocs au-dessus d'une serre !"
@@ -470,7 +472,7 @@ limits:
 
 adminHelp:
    reload: "recharger la configuration depuis le fichier."
-   info: "fournit des infos sur la serre dans laquelle vous êtes"
+   info: "fournir des infos sur la serre dans laquelle tu es"
 
 reload:
    configReloaded: "Configuration rechargée depuis le fichier."
