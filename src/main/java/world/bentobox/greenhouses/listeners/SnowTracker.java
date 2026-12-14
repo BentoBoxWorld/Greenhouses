@@ -101,51 +101,42 @@ public class SnowTracker implements Listener {
     }
 
     /**
-     * Turns some of the water the snow landed on into ice, but never so much that the
-     * greenhouse drops below the water coverage its recipe needs.
+     * Turns some of the water the snow landed on into ice. Only still water counts towards
+     * the surplus, so the greenhouse never drops below the water coverage its recipe needs,
+     * even if flowing water drains away after a source freezes.
      * @param gh - greenhouse
      * @param surface - water blocks the snow landed on
      * @return true if any water froze
      */
     boolean freezeWater(Greenhouse gh, List<Block> surface) {
-        if (surface.isEmpty()) {
+        Integer still = gh.getStillWaterBlocks();
+        if (surface.isEmpty() || still == null) {
+            // Not measured yet - wait for the next recipe check
             return false;
         }
-        int spare = countWater(gh) - GreenhousePlan.coverageBlocks(gh.getBiomeRecipe().getWaterCoverage(), gh.getArea());
+        int spare = still - GreenhousePlan.coverageBlocks(gh.getBiomeRecipe().getWaterCoverage(), gh.getArea());
         Collections.shuffle(surface);
-        boolean froze = false;
+        int frozen = 0;
         for (Block b : surface) {
-            if (spare <= 0) {
+            if (frozen >= spare) {
                 break;
             }
             if (Math.random() < addon.getSettings().getSnowDensity()
                     && b.getBlockData() instanceof Levelled water && water.getLevel() == 0) {
                 b.setType(Material.ICE);
-                spare--;
-                froze = true;
+                frozen++;
             }
         }
-        return froze;
-    }
-
-    /**
-     * Counts water the same way the recipe check does.
-     */
-    private int countWater(Greenhouse gh) {
-        World world = gh.getLocation().getWorld();
-        BoundingBox bb = gh.getBoundingBox();
-        int count = 0;
-        for (int y = gh.getFloorHeight(); y < gh.getCeilingHeight(); y++) {
-            for (int x = (int) (bb.getMinX() + 1); x < bb.getMaxX(); x++) {
-                for (int z = (int) (bb.getMinZ() + 1); z < bb.getMaxZ(); z++) {
-                    Material t = world.getBlockAt(x, y, z).getType();
-                    if (t.equals(Material.WATER) || t.equals(Material.BUBBLE_COLUMN)) {
-                        count++;
-                    }
-                }
-            }
+        if (frozen == 0) {
+            return false;
         }
-        return count;
+        // Keep the counts close until the next recipe check
+        gh.setStillWaterBlocks(still - frozen);
+        Integer waterBlocks = gh.getWaterBlocks();
+        if (waterBlocks != null) {
+            gh.setWaterBlocks(Math.max(0, waterBlocks - frozen));
+        }
+        return true;
     }
 
     /**
