@@ -50,6 +50,7 @@ public class Greenhouse implements DataObject {
     // Not saved: measured whenever the recipe is checked. Null until then.
     private volatile Integer waterBlocks;
     private volatile Integer lavaBlocks;
+    private volatile Integer stillWaterBlocks;
 
     /**
      * Constructor for database
@@ -246,6 +247,21 @@ public class Greenhouse implements DataObject {
      */
     public void setLavaBlocks(@Nullable Integer lavaBlocks) {
         this.lavaBlocks = lavaBlocks;
+    }
+
+    /**
+     * @return number of water source and bubble column blocks inside, or null if not measured since loading
+     */
+    @Nullable
+    public Integer getStillWaterBlocks() {
+        return stillWaterBlocks;
+    }
+
+    /**
+     * @param stillWaterBlocks number of water source and bubble column blocks inside
+     */
+    public void setStillWaterBlocks(@Nullable Integer stillWaterBlocks) {
+        this.stillWaterBlocks = stillWaterBlocks;
     }
 
     /**

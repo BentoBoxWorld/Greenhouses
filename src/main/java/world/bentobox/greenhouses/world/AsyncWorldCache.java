@@ -11,6 +11,7 @@ import org.bukkit.ChunkSnapshot;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.World.Environment;
+import org.bukkit.block.data.Levelled;
 import org.bukkit.util.Vector;
 import org.eclipse.jdt.annotation.Nullable;
 
@@ -110,6 +111,25 @@ public class AsyncWorldCache {
             // Restore interrupted state...
             Thread.currentThread().interrupt();
             return Material.AIR;
+        }
+    }
+
+    /**
+     * Checks if the block at these coordinates is a water source block
+     *
+     * @param x block coordinate
+     * @param y block coordinate
+     * @param z block coordinate
+     * @return true if it is a water source, false if not or if there is an exception
+     */
+    public boolean isWaterSource(final int x, final int y, final int z) {
+        try {
+            return Objects.requireNonNull(getSnap(x, z)).getBlockData(Math.floorMod(x, 16), y, Math.floorMod(z, 16)) instanceof Levelled water
+                    && water.getLevel() == 0;
+        } catch (InterruptedException | ExecutionException e) {
+            addon.logError("Chunk could not be obtained async! " + e);
+            Thread.currentThread().interrupt();
+            return false;
         }
     }
 

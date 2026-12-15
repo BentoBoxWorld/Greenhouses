@@ -1,6 +1,9 @@
 package world.bentobox.greenhouses.listeners;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -26,6 +29,7 @@ import com.google.common.base.Enums;
 
 import world.bentobox.bentobox.util.Util;
 import world.bentobox.greenhouses.Greenhouses;
+import world.bentobox.greenhouses.build.GreenhousePlan;
 import world.bentobox.greenhouses.data.Greenhouse;
 
 /**
@@ -58,12 +62,13 @@ public class SnowTracker implements Listener {
         World world = gh.getLocation().getWorld();
         final BoundingBox bb = gh.getBoundingBox();
         boolean createdSnow = false;
+        List<Block> water = new ArrayList<>();
         for (int x = (int) bb.getMinX() + 1; x < (int) bb.getMaxX() - 1; x++) {
             for (int z = (int) bb.getMinZ() + 1; z < (int) bb.getMaxZ() - 1; z++) {
-                createdSnow |= snowColumn(world, bb, x, z);
+                createdSnow |= snowColumn(world, bb, x, z, water);
             }
         }
-        return createdSnow;
+        return freezeWater(gh, water) | createdSnow;
     }
 
     /**
@@ -73,9 +78,10 @@ public class SnowTracker implements Listener {
      * @param bb - the greenhouse's bounding box
      * @param x - column x coord
      * @param z - column z coord
+     * @param water - water blocks the snow lands on are added here
      * @return true if snow was placed in this column
      */
-    private boolean snowColumn(World world, BoundingBox bb, int x, int z) {
+    private boolean snowColumn(World world, BoundingBox bb, int x, int z, List<Block> water) {
         for (int y = (int) bb.getMaxY() - 2; y >= (int) bb.getMinY(); y--) {
             Block b = world.getBlockAt(x, y, z);
             Material type = b.getType();
@@ -85,9 +91,52 @@ public class SnowTracker implements Listener {
                 continue;
             }
             // First block the snow lands on - nothing below it can be reached
-            return !type.equals(Material.WATER) && settleSnow(b);
+            if (type.equals(Material.WATER)) {
+                water.add(b);
+                return false;
+            }
+            return settleSnow(b);
         }
         return false;
+    }
+
+    /**
+     * Turns some of the water the snow landed on into ice. Only still water counts towards
+     * the surplus, so the greenhouse never drops below the water coverage its recipe needs,
+     * even if flowing water drains away after a source freezes.
+     * @param gh - greenhouse
+     * @param surface - water blocks the snow landed on
+     * @return true if any water froze
+     */
+    boolean freezeWater(Greenhouse gh, List<Block> surface) {
+        Integer still = gh.getStillWaterBlocks();
+        if (surface.isEmpty() || still == null) {
+            // Not measured yet - wait for the next recipe check
+            return false;
+        }
+        int spare = still - GreenhousePlan.coverageBlocks(gh.getBiomeRecipe().getWaterCoverage(), gh.getArea());
+        Collections.shuffle(surface);
+        int frozen = 0;
+        for (Block b : surface) {
+            if (frozen >= spare) {
+                break;
+            }
+            if (Math.random() < addon.getSettings().getSnowDensity()
+                    && b.getBlockData() instanceof Levelled water && water.getLevel() == 0) {
+                b.setType(Material.ICE);
+                frozen++;
+            }
+        }
+        if (frozen == 0) {
+            return false;
+        }
+        // Keep the counts close until the next recipe check
+        gh.setStillWaterBlocks(still - frozen);
+        Integer waterBlocks = gh.getWaterBlocks();
+        if (waterBlocks != null) {
+            gh.setWaterBlocks(Math.max(0, waterBlocks - frozen));
+        }
+        return true;
     }
 
     /**

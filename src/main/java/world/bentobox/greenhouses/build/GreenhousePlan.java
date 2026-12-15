@@ -622,7 +622,7 @@ public final class GreenhousePlan {
         return Math.max(logs, hasLeaves ? 2 : 0);
     }
 
-    static int coverageBlocks(int coverage, int area) {
+    public static int coverageBlocks(int coverage, int area) {
         return coverage <= 0 ? 0 : (int) Math.ceil(coverage * area / 100D);
     }
 
