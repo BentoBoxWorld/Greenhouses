@@ -165,11 +165,8 @@ public class Greenhouse implements DataObject {
      * @param v the roofHopperLocation to set
      */
     public void setRoofHopperLocation(@Nullable Vector v) {
-        if (v == null || getWorld() == null) {
-            this.roofHopperLocation = null;
-        } else {
-            this.roofHopperLocation = v.toLocation(getWorld());
-        }
+        World world = getWorld();
+        this.roofHopperLocation = v == null || world == null ? null : v.toLocation(world);
     }
 
     /**

@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.block.Biome;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -256,21 +257,24 @@ public class GreenhouseManager implements Listener {
     public void removeGreenhouse(Greenhouse gh) {
         handler.deleteObject(gh);
         map.removeGreenhouse(gh);
-        if (gh.getOriginalBiome() == null) {
+        final Biome originalBiome = gh.getOriginalBiome();
+        if (originalBiome == null) {
             addon.logError("Greenhouse had no original biome: " + gh.getLocation());
             return;
         }
-        if (gh.getLocation() == null || gh.getLocation().getWorld() == null) {
+        final Location location = gh.getLocation();
+        final World world = location == null ? null : location.getWorld();
+        if (world == null) {
             // Greenhouse is messed up. It's being deleted anyway.
             return;
         }
-        addon.log("Returning biome to original state: " + gh.getOriginalBiome().toString());
+        addon.log("Returning biome to original state: " + originalBiome);
         final BoundingBox bb = gh.getBoundingBox();
         for (int x = (int)bb.getMinX(); x<= (int)bb.getMaxX(); x+=4) {
             for (int z = (int)bb.getMinZ(); z<= (int)bb.getMaxZ(); z+=4) {
                 for (int y = (int)bb.getMinY(); y<= (int)bb.getMaxY(); y+=4) {
                     // Set back to the original biome
-                    gh.getLocation().getWorld().setBiome(x, y, z, gh.getOriginalBiome());
+                    world.setBiome(x, y, z, originalBiome);
                 }
             }
         }
