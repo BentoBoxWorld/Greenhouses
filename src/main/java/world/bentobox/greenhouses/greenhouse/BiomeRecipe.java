@@ -314,6 +314,7 @@ public class BiomeRecipe implements Comparable<BiomeRecipe> {
 
     private Map<Material, Integer> countBlocks(Greenhouse gh, AsyncWorldCache cache) {
         Map<Material, Integer> blockCount = new EnumMap<>(Material.class);
+        int stillWater = 0;
         for (int y = gh.getFloorHeight(); y< gh.getCeilingHeight();y++) {
             for (int x = (int) (gh.getBoundingBox().getMinX()+1); x < gh.getBoundingBox().getMaxX(); x++) {
                 for (int z = (int) (gh.getBoundingBox().getMinZ()+1); z < gh.getBoundingBox().getMaxZ(); z++) {
@@ -322,9 +323,14 @@ public class BiomeRecipe implements Comparable<BiomeRecipe> {
                         blockCount.putIfAbsent(t, 0);
                         blockCount.merge(t, 1, Integer::sum);
                     }
+                    if (t.equals(Material.BUBBLE_COLUMN) || (t.equals(Material.WATER) && cache.isWaterSource(x, y, z))) {
+                        stillWater++;
+                    }
                 }
             }
         }
+        // Water that cannot drain away, used to decide how much may freeze
+        gh.setStillWaterBlocks(stillWater);
         return blockCount;
     }
 
